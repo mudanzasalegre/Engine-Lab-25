@@ -11,4 +11,4 @@ var recipe = new PartBlueprint<>(PartType.Cylinder, Cylinder.class,
 ManufacturedPart<Cylinder> part = ManufacturedPart.from(recipe);
 ```
 
-PartBlueprint offers a typed alternative to positional PartConfiguration. The caller is responsible for matching catalog type and constructor and supplying a fresh instance. All dimensions and masses are nominal teaching examples. No actual fit or assembly is implied.
+PartBlueprint offers a typed alternative to positional PartConfiguration. PartCompatibility validates the catalog/model pairing, including generic catalog identity. The caller must supply a fresh instance per invocation. All dimensions and masses are nominal teaching examples. No actual fit or assembly is implied.

@@ -1,9 +1,15 @@
 package io.enginelab;
-
 import java.util.Objects;
 import java.util.function.Supplier;
-/** Typed manufacturing recipe. A supplier must return a fresh component on each call. */
+/** Typed recipe; the supplier must produce fresh instances. */
 public record PartBlueprint<T extends Component>(PartType type, Class<T> componentClass, Supplier<? extends T> constructor) {
-    public PartBlueprint { Objects.requireNonNull(type); Objects.requireNonNull(componentClass); Objects.requireNonNull(constructor); }
-    public T manufacture() { return componentClass.cast(Objects.requireNonNull(constructor.get())); }
+    public PartBlueprint {
+        Objects.requireNonNull(type); Objects.requireNonNull(componentClass); Objects.requireNonNull(constructor);
+        if (!PartCompatibility.accepts(type, componentClass)) throw new IllegalArgumentException("Incompatible catalog type and model");
+    }
+    public T manufacture() {
+        T part = componentClass.cast(Objects.requireNonNull(constructor.get()));
+        PartCompatibility.require(type, part);
+        return part;
+    }
 }
