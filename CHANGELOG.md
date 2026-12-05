@@ -1,7 +1,8 @@
 # Changelog
 
 ## 0.1.0
-- Component domain, 211 catalog types, explicit factory, condition, temperature and snapshots.
-- Specialized piston, crankshaft, valves, plug, injector, rod, filter and auxiliary motor.
-- Spring, shaft, gear, bearing, seal, pump, camshaft, piston ring and typed pressure/temperature sensors.
-- Local JUnit tests and physical-component exercises. No GitHub Actions.
+- 211 catalog types, identity, condition, temperature and snapshots.
+- Mechanical, fluid and electronic component models; typed sensors and configurable factory.
+- Cylinder geometry, tolerances, block, head, bolt and gasket models.
+- Generic typed manufacturing blueprints and explicit catalog provenance.
+- Local JUnit tests and exercises. No GitHub Actions.
